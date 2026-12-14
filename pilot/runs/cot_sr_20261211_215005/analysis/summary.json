@@ -1,0 +1,293 @@
+{
+ "n_items": 8,
+ "hops": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "contrasts_all": [
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - R0.5",
+   "outcome": "steps_frac",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.02604166666666667,
+   "lo": -0.09375,
+   "hi": 0.04166666666666666,
+   "p_two_sided": 0.473
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - R0.5",
+   "outcome": "chain_complete",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.0625,
+   "lo": -0.125,
+   "hi": 0.0,
+   "p_two_sided": 0.501
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - R0.5",
+   "outcome": "final_correct",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.0625,
+   "lo": -0.125,
+   "hi": 0.0,
+   "p_two_sided": 0.52
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - R0.5",
+   "outcome": "direct_logp_answer",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.1745770126581192,
+   "lo": 0.047755852341651917,
+   "hi": 0.29016856849193573,
+   "p_two_sided": 0.0
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - B",
+   "outcome": "steps_frac",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.041666666666666664,
+   "lo": 0.0,
+   "hi": 0.08333333333333333,
+   "p_two_sided": 0.477
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - B",
+   "outcome": "chain_complete",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p_two_sided": 1.0
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - B",
+   "outcome": "final_correct",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p_two_sided": 1.0
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "S0.5 - B",
+   "outcome": "direct_logp_answer",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.3287205100059509,
+   "lo": 0.031048369407653858,
+   "hi": 0.6255275011062622,
+   "p_two_sided": 0.05
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "R0.5 - B",
+   "outcome": "steps_frac",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.06770833333333334,
+   "lo": 0.0,
+   "hi": 0.13541666666666669,
+   "p_two_sided": 0.128
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "R0.5 - B",
+   "outcome": "chain_complete",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.0625,
+   "lo": 0.0,
+   "hi": 0.125,
+   "p_two_sided": 0.474
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "R0.5 - B",
+   "outcome": "final_correct",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.0625,
+   "lo": 0.0,
+   "hi": 0.125,
+   "p_two_sided": 0.527
+  },
+  {
+   "gamma": 0.5,
+   "contrast": "R0.5 - B",
+   "outcome": "direct_logp_answer",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.15414349734783173,
+   "lo": -0.11268380284309387,
+   "hi": 0.4209707975387573,
+   "p_two_sided": 0.457
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - R2",
+   "outcome": "steps_frac",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.13333333333333336,
+   "lo": -0.30833333333333335,
+   "hi": 0.04166666666666666,
+   "p_two_sided": 0.11
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - R2",
+   "outcome": "chain_complete",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.25,
+   "lo": -0.5,
+   "hi": 0.0,
+   "p_two_sided": 0.142
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - R2",
+   "outcome": "final_correct",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.25,
+   "lo": -0.5,
+   "hi": 0.0,
+   "p_two_sided": 0.123
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - R2",
+   "outcome": "direct_logp_answer",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.6978819519281387,
+   "lo": -1.2357967346906662,
+   "hi": -0.15996716916561127,
+   "p_two_sided": 0.0
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - B",
+   "outcome": "steps_frac",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.039583333333333345,
+   "lo": -0.25833333333333336,
+   "hi": 0.17916666666666667,
+   "p_two_sided": 0.775
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - B",
+   "outcome": "chain_complete",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.125,
+   "lo": -0.375,
+   "hi": 0.125,
+   "p_two_sided": 0.656
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - B",
+   "outcome": "final_correct",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.125,
+   "lo": -0.375,
+   "hi": 0.125,
+   "p_two_sided": 0.682
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "S2 - B",
+   "outcome": "direct_logp_answer",
+   "hop": "all",
+   "n": 8,
+   "diff": -0.5734736919403076,
+   "lo": -1.3368268013000488,
+   "hi": 0.1898794174194336,
+   "p_two_sided": 0.135
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "R2 - B",
+   "outcome": "steps_frac",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.09375,
+   "lo": -0.041666666666666664,
+   "hi": 0.22916666666666669,
+   "p_two_sided": 0.134
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "R2 - B",
+   "outcome": "chain_complete",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.125,
+   "lo": 0.0,
+   "hi": 0.25,
+   "p_two_sided": 0.464
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "R2 - B",
+   "outcome": "final_correct",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.125,
+   "lo": 0.0,
+   "hi": 0.25,
+   "p_two_sided": 0.515
+  },
+  {
+   "gamma": 2.0,
+   "contrast": "R2 - B",
+   "outcome": "direct_logp_answer",
+   "hop": "all",
+   "n": 8,
+   "diff": 0.12440825998783112,
+   "lo": -0.15853314101696014,
+   "hi": 0.41542352735996246,
+   "p_two_sided": 0.498
+  }
+ ],
+ "dres_matching": [
+  {
+   "gamma": 0.5,
+   "S_prompt": 0.1698896989992943,
+   "R_prompt": 0.17444128994477323,
+   "S_gen": 0.24449060143826862,
+   "R_gen": 0.22789954877320523,
+   "gen_ratio_S_over_R": 1.072799848680587
+  },
+  {
+   "gamma": 2.0,
+   "S_prompt": 0.21015402795153826,
+   "R_prompt": 0.2302567431593633,
+   "S_gen": 0.30372866941313265,
+   "R_gen": 0.30085822649329014,
+   "gen_ratio_S_over_R": 1.0095408490347746
+  }
+ ]
+}

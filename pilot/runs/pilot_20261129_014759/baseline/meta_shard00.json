@@ -1,0 +1,32 @@
+{
+  "shard": 0,
+  "n_shards": 1,
+  "n_items": 21,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "arch": {
+    "n_layers": 32,
+    "n_heads": 32,
+    "n_kv": 8,
+    "head_dim": 128,
+    "d_model": 4096
+  },
+  "env": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.12.1",
+    "cuda": "13.2",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "attn_implementation": "sdpa"
+  },
+  "chat_date": "26 Jul 2024",
+  "first_prompt_text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nFacts:\nThe mentor of E8640 is E6030.\nThe mentor of E0130 is E2829.\nThe mentor of E4555 is E2420.\nThe mentor of E0531 is E7373.\nThe mentor of E2691 is E0523.\nThe mentor of E7373 is E2691.\nThe mentor of E2829 is E0297.\nThe mentor of E3452 is E8640.\nThe mentor of E6904 is E4703.\nThe mentor of E8458 is E1284.\nThe mentor of E7471 is E0130.\nThe mentor of E4734 is E3799.\nThe mentor of E8244 is E3452.\nThe mentor of E1284 is E4947.\nThe mentor of E4235 is E0531.\nThe mentor of E4947 is E6329.\nThe mentor of E2420 is E8458.\nThe mentor of E3799 is E7539.\nThe mentor of E7366 is E3747.\nThe mentor of E1992 is E4235.\nThe mentor of E3747 is E9075.\nThe mentor of E0297 is E9779.\nThe mentor of E3775 is E7366.\nThe mentor of E6030 is E6904.\n\nQuestion: Starting from E3775, follow exactly 1 mentor links. Who do you reach? Reply with only the entity label.\nAnswer:<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+  "rope_recompute_rel_err_max": 0.005735062528401613,
+  "timing_s": {
+    "load": 37.91173076629639,
+    "spectral_s": 30.760136365890503,
+    "scoring_s": 4.300255060195923,
+    "generate_s": 7.45722508430481,
+    "total": 80.66694974899292
+  },
+  "items_per_s": 0.49116807478534436
+}

@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "facts": 24,
+  "candidate_count": 8,
+  "overshoot": 2,
+  "hops": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 20261126,
+  "splits": {
+    "calibration": {
+      "path": "controlled_benchmark/calibration.jsonl",
+      "items": 448
+    },
+    "pilot": {
+      "path": "controlled_benchmark/pilot.jsonl",
+      "items": 1400
+    },
+    "test": {
+      "path": "controlled_benchmark/test.jsonl",
+      "items": 1400
+    }
+  }
+}

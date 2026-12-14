@@ -1,0 +1,27 @@
+{
+  "facts": 16,
+  "K": 4,
+  "hops": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "n_per_hop": 100,
+  "cot_per_hop": 25,
+  "gen_tokens": 256,
+  "overshoot": 2,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "env": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.12.1",
+    "cuda": "13.2",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "attn_implementation": "sdpa"
+  },
+  "seconds": 543.4645404815674
+}

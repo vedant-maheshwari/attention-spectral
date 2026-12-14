@@ -1,0 +1,5 @@
+choice,hop,facts,K,direct_acc,in_band
+per-hop (baseline equating),1,8,4,0.78,True
+per-hop (baseline equating),2,8,4,0.13,False
+per-hop (baseline equating),3,8,4,0.26,False
+per-hop (baseline equating),4,8,4,0.23,False

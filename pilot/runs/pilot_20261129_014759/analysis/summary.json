@@ -1,0 +1,30 @@
+{
+  "run": "pilot_20261129_014759",
+  "n_items": 21,
+  "accuracy_by_hop": {
+    "1": 0.6666666666666666,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.3333333333333333,
+    "7": 0.0
+  },
+  "token_spread_across_hops": 0.0,
+  "natural_variation_significant": 0,
+  "largest_S_minus_R": {
+    "layer": 14.0,
+    "hop": 2.0,
+    "gamma": 0.5,
+    "S_minus_R": 0.0,
+    "S_minus_R_lo": 0.0,
+    "S_minus_R_hi": 0.0
+  },
+  "unit_tests_all_pass": true,
+  "n_per_cell_for_80pct_power": {
+    "0.03": 200,
+    "0.04": 400,
+    "0.06": 800
+  },
+  "rope_recompute_rel_err_max": 0.005735062528401613
+}

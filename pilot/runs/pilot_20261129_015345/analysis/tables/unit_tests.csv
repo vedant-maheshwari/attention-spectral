@@ -1,0 +1,2 @@
+layer,gamma1_identity_max_diff,gamma1_identity_pass,fold_rel_err,fold_pass,S_trace_rel_err_max,S_spectrum_rel_err_max,R_spectrum_rel_err_max
+14,0.0,True,0.002488963305950165,True,3.5732308100313495e-16,9.855034161134432e-16,1.006225217765176e-08

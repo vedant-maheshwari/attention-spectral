@@ -1,0 +1,115 @@
+{
+  "version": 4,
+  "facts": 48,
+  "candidate_count": 8,
+  "overshoot": 2,
+  "hops": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 20261129,
+  "target_chars": 2147,
+  "tol": 15,
+  "relations": [
+    "mentor",
+    "manager",
+    "doctor",
+    "landlord",
+    "lawyer",
+    "coach",
+    "teacher",
+    "accountant",
+    "dentist"
+  ],
+  "splits": {
+    "calibration": {
+      "path": "data/calibration.jsonl",
+      "items": 448,
+      "shortcut_audit": {
+        "last_relation": 0.143,
+        "relation_suffix": 0.304,
+        "first_mentioned": 0.092,
+        "chance": 0.125
+      },
+      "prompt_chars_by_hop": {
+        "1": [
+          2132,
+          2162
+        ],
+        "2": [
+          2132,
+          2162
+        ],
+        "3": [
+          2132,
+          2162
+        ],
+        "4": [
+          2132,
+          2162
+        ],
+        "5": [
+          2132,
+          2162
+        ],
+        "6": [
+          2133,
+          2162
+        ],
+        "7": [
+          2132,
+          2162
+        ]
+      }
+    },
+    "pilot": {
+      "path": "data/pilot.jsonl",
+      "items": 1400,
+      "shortcut_audit": {
+        "last_relation": 0.143,
+        "relation_suffix": 0.303,
+        "first_mentioned": 0.086,
+        "chance": 0.125
+      },
+      "prompt_chars_by_hop": {
+        "1": [
+          2132,
+          2162
+        ],
+        "2": [
+          2132,
+          2162
+        ],
+        "3": [
+          2132,
+          2162
+        ],
+        "4": [
+          2132,
+          2162
+        ],
+        "5": [
+          2132,
+          2162
+        ],
+        "6": [
+          2132,
+          2162
+        ],
+        "7": [
+          2132,
+          2162
+        ]
+      }
+    },
+    "test": {
+      "path": "data/test.jsonl",
+      "items": 0
+    }
+  }
+}

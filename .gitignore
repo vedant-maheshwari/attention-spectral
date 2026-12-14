@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+__pycache__/
+*.pyc
+.claude/
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
+
+# Duplicate bundles of folders already in the repo
+*.zip
+
+# Large videos (share separately, e.g. Drive)
+explainer_video/*.mp4

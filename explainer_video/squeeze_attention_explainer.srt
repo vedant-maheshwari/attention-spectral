@@ -1,0 +1,562 @@
+1
+00:00:00,600 --> 00:00:03,397
+Give a language model forty-eight
+simple facts.
+
+2
+00:00:03,447 --> 00:00:06,971
+Then ask it: who is the coach of
+the doctor of Orla Bexley?
+
+3
+00:00:07,341 --> 00:00:08,919
+It has to make two hops.
+
+4
+00:00:08,969 --> 00:00:10,478
+Orla's doctor is Silas.
+
+5
+00:00:10,528 --> 00:00:12,241
+And Silas's coach is Rhea.
+
+6
+00:00:12,611 --> 00:00:16,657
+Now we make one small change inside
+the model, at a single layer.
+
+7
+00:00:16,707 --> 00:00:18,043
+And it answers: Arjun.
+
+8
+00:00:18,413 --> 00:00:19,757
+Arjun is in the facts.
+
+9
+00:00:19,807 --> 00:00:22,545
+But he is Silas's accountant,
+not his coach.
+
+10
+00:00:22,915 --> 00:00:25,930
+So what did we change, and why
+did the reasoning break?
+
+11
+00:00:25,980 --> 00:00:28,049
+That is what this experiment is about.
+
+12
+00:00:30,649 --> 00:00:34,480
+Inside a transformer, every token
+is a long list of numbers.
+
+13
+00:00:34,530 --> 00:00:36,551
+Think of it as a point in space.
+
+14
+00:00:36,921 --> 00:00:39,492
+Put many tokens together,
+and you get a cloud.
+
+15
+00:00:39,542 --> 00:00:41,031
+And that cloud has a shape.
+
+16
+00:00:41,401 --> 00:00:44,023
+Sometimes it spreads out
+in many directions.
+
+17
+00:00:44,073 --> 00:00:46,514
+Sometimes it is squeezed into just a few.
+
+18
+00:00:46,564 --> 00:00:48,519
+That is called spectral collapse.
+
+19
+00:00:48,889 --> 00:00:51,280
+People suspect that collapse
+hurts reasoning.
+
+20
+00:00:51,330 --> 00:00:55,132
+But seeing two things together doesn't
+prove that one causes the other.
+
+21
+00:00:55,502 --> 00:00:56,644
+So we don't just watch.
+
+22
+00:00:56,694 --> 00:01:00,273
+We change the shape ourselves, and check
+whether the reasoning breaks.
+
+23
+00:01:00,643 --> 00:01:05,792
+Our hypothesis: squeezing the cloud makes
+multi-step reasoning worse, and by more
+
+24
+00:01:05,842 --> 00:01:08,231
+than a random change of the same size.
+
+25
+00:01:09,231 --> 00:01:10,530
+First, we need a test.
+
+26
+00:01:10,580 --> 00:01:15,684
+Every question comes with forty-eight facts
+about made-up people, so the model can't
+
+27
+00:01:15,734 --> 00:01:16,605
+rely on memory.
+
+28
+00:01:16,975 --> 00:01:19,523
+Each link you have to follow is one hop.
+
+29
+00:01:19,573 --> 00:01:21,277
+One hop is a simple lookup.
+
+30
+00:01:21,327 --> 00:01:25,565
+Five hops is a long chain, and one
+slip ruins everything after it.
+
+31
+00:01:25,935 --> 00:01:30,661
+Before changing anything, we tested the
+normal model, Llama three, with eight
+
+32
+00:01:30,711 --> 00:01:31,839
+billion parameters.
+
+33
+00:01:31,889 --> 00:01:36,615
+If it has to answer immediately, it gets
+about ninety-two percent at one hop.
+
+34
+00:01:36,665 --> 00:01:39,282
+At two hops, it is no better
+than guessing.
+
+35
+00:01:39,652 --> 00:01:41,533
+So we let it write out its steps.
+
+36
+00:01:41,583 --> 00:01:46,099
+Now it gets sixty-five percent at two hops,
+falling to twenty-three percent at
+
+37
+00:01:46,149 --> 00:01:46,450
+seven.
+
+38
+00:01:46,820 --> 00:01:48,050
+The reason is simple.
+
+39
+00:01:48,100 --> 00:01:52,621
+Each step is right about seventy-nine percent
+of the time, and those errors
+
+40
+00:01:52,671 --> 00:01:53,170
+multiply.
+
+41
+00:01:53,540 --> 00:01:58,272
+We run our experiment on two to five hops,
+where the score has room to move up or
+
+42
+00:01:58,322 --> 00:01:58,567
+down.
+
+43
+00:01:59,567 --> 00:02:01,751
+Llama is a stack of thirty-two layers.
+
+44
+00:02:01,801 --> 00:02:05,512
+We change just one of them: layer
+fourteen, close to the middle.
+
+45
+00:02:05,882 --> 00:02:07,492
+Each layer does two things.
+
+46
+00:02:07,542 --> 00:02:10,627
+First attention, then a small
+feed-forward network.
+
+47
+00:02:10,677 --> 00:02:13,640
+Each one adds its result back
+to the main stream.
+
+48
+00:02:14,010 --> 00:02:17,786
+Attention is how a token looks back
+and collects information.
+
+49
+00:02:17,836 --> 00:02:20,733
+Here, the model is about
+to name Silas's coach.
+
+50
+00:02:20,783 --> 00:02:25,876
+So this last token looks for matching words
+earlier in the text, and pulls in what
+
+51
+00:02:25,926 --> 00:02:26,440
+it finds.
+
+52
+00:02:26,810 --> 00:02:29,670
+Thirty-two attention heads
+do this in parallel.
+
+53
+00:02:29,720 --> 00:02:33,693
+Their results are joined, and mixed
+together by one final matrix.
+
+54
+00:02:34,063 --> 00:02:36,441
+What comes out is the attention output.
+
+55
+00:02:36,491 --> 00:02:41,234
+One row for each token, and four thousand
+and ninety-six numbers in each row.
+
+56
+00:02:41,284 --> 00:02:42,355
+This is our cloud.
+
+57
+00:02:42,725 --> 00:02:47,372
+And this is exactly where we cut in: after
+attention has finished, and before its
+
+58
+00:02:47,422 --> 00:02:49,053
+result joins the main stream.
+
+59
+00:02:50,053 --> 00:02:52,333
+Every cloud has a few main directions.
+
+60
+00:02:52,383 --> 00:02:56,135
+The first carries the most energy,
+then the second, and so on.
+
+61
+00:02:56,185 --> 00:02:58,281
+This falling curve is the spectrum.
+
+62
+00:02:58,651 --> 00:03:00,302
+Our main edit sharpens it.
+
+63
+00:03:00,352 --> 00:03:05,798
+Strong directions get stronger, weak ones fade,
+and the total energy stays the same.
+
+64
+00:03:05,848 --> 00:03:07,369
+The cloud gets squeezed.
+
+65
+00:03:07,739 --> 00:03:11,315
+We also try the opposite, flattening,
+which spreads the energy out.
+
+66
+00:03:11,685 --> 00:03:15,388
+But any change could hurt a model,
+just by disturbing it.
+
+67
+00:03:15,438 --> 00:03:18,351
+So we need a fair control:
+a random rotation.
+
+68
+00:03:18,401 --> 00:03:20,524
+The shape stays exactly the same.
+
+69
+00:03:20,574 --> 00:03:22,302
+Only the directions change.
+
+70
+00:03:22,672 --> 00:03:27,146
+And we tune the rotation, so that it moves
+the tokens by the same amount as the
+
+71
+00:03:27,196 --> 00:03:28,062
+sharpening does.
+
+72
+00:03:28,432 --> 00:03:33,068
+So if sharpening hurts more than rotating,
+it is the shape that matters, not just
+
+73
+00:03:33,118 --> 00:03:34,398
+the size of the change.
+
+74
+00:03:35,398 --> 00:03:38,996
+We took four hundred questions, one
+hundred for each number of hops.
+
+75
+00:03:39,366 --> 00:03:44,154
+Every question is answered seven times: by
+the normal model, with two strengths of
+
+76
+00:03:44,204 --> 00:03:47,930
+shape change, and with two random
+rotations matched to each one.
+
+77
+00:03:47,980 --> 00:03:50,644
+That makes two thousand
+eight hundred answers.
+
+78
+00:03:51,014 --> 00:03:55,529
+Then we score each answer by how many hops
+it gets right before its first mistake.
+
+79
+00:03:56,529 --> 00:03:59,658
+The normal model gets sixty-four
+percent of the hops right.
+
+80
+00:04:00,028 --> 00:04:03,114
+Rotating costs about two points,
+which is borderline.
+
+81
+00:04:03,484 --> 00:04:05,141
+Sharpening costs more than five.
+
+82
+00:04:05,511 --> 00:04:10,581
+That is a gap of three point three points,
+between two changes of the same size.
+
+83
+00:04:10,631 --> 00:04:15,893
+The whole ninety-five percent interval is below
+zero, so it is unlikely to be luck.
+
+84
+00:04:16,263 --> 00:04:21,098
+It also holds on the two hundred questions
+that our first version of this experiment
+
+85
+00:04:21,148 --> 00:04:21,738
+never used.
+
+86
+00:04:22,108 --> 00:04:26,452
+Flattening, on the other hand, made no clear
+difference compared with its own
+
+87
+00:04:26,502 --> 00:04:26,966
+rotation.
+
+88
+00:04:27,016 --> 00:04:28,735
+It is the squeezing that hurts.
+
+89
+00:04:29,735 --> 00:04:34,222
+To see why, we recorded the attention output
+at six layers, and asked three
+
+90
+00:04:34,272 --> 00:04:34,827
+questions.
+
+91
+00:04:35,197 --> 00:04:35,408
+One.
+
+92
+00:04:35,458 --> 00:04:37,436
+How many directions are in use?
+
+93
+00:04:37,486 --> 00:04:42,865
+That is what stable rank, effective rank, participation
+ratio, top energy and decay
+
+94
+00:04:42,915 --> 00:04:44,043
+slope all measure.
+
+95
+00:04:44,413 --> 00:04:47,819
+Sharpening cuts the stable rank
+from six to two and a half.
+
+96
+00:04:47,869 --> 00:04:50,749
+But two layers later, it is
+almost back to normal.
+
+97
+00:04:50,799 --> 00:04:52,448
+So the rank recovers quickly.
+
+98
+00:04:52,818 --> 00:04:53,008
+Two.
+
+99
+00:04:53,058 --> 00:04:54,687
+Which directions are in use?
+
+100
+00:04:54,737 --> 00:04:57,867
+Subspace overlap compares them
+with the normal model.
+
+101
+00:04:58,237 --> 00:04:59,635
+Here, the damage lasts.
+
+102
+00:04:59,685 --> 00:05:04,797
+After sharpening, later layers stay further
+from their normal directions than they
+
+103
+00:05:04,847 --> 00:05:05,931
+do after rotating.
+
+104
+00:05:06,301 --> 00:05:06,619
+Three.
+
+105
+00:05:06,669 --> 00:05:09,384
+Does attention push towards
+the right person?
+
+106
+00:05:09,434 --> 00:05:14,546
+At layer twenty-two, that push is about five
+times stronger in correct steps than in
+
+107
+00:05:14,596 --> 00:05:15,222
+wrong ones.
+
+108
+00:05:15,272 --> 00:05:18,048
+Yet their stable rank is
+practically the same.
+
+109
+00:05:18,418 --> 00:05:23,529
+And sharpening tips more correct lookups over
+to the wrong person: four point seven
+
+110
+00:05:23,579 --> 00:05:26,389
+percent, against two point
+eight for rotation.
+
+111
+00:05:26,439 --> 00:05:29,312
+Mostly the ones the model
+was least sure about.
+
+112
+00:05:30,312 --> 00:05:34,955
+So what seems to matter is not how many directions
+the model uses, but which ones.
+
+113
+00:05:35,325 --> 00:05:40,292
+Our best explanation is that squeezing turns
+up the loudest directions, and drowns
+
+114
+00:05:40,342 --> 00:05:43,963
+out quieter ones that hold details,
+like who is whose coach.
+
+115
+00:05:44,013 --> 00:05:45,921
+We haven't proven that part yet.
+
+116
+00:05:46,291 --> 00:05:47,517
+And there are limits.
+
+117
+00:05:47,567 --> 00:05:48,733
+The effect is small.
+
+118
+00:05:48,783 --> 00:05:50,557
+It is one layer, in one model.
+
+119
+00:05:50,607 --> 00:05:55,664
+And sharpening still disturbs the model's internal
+state about ten percent more than
+
+120
+00:05:55,714 --> 00:05:56,758
+the rotation does.
+
+121
+00:05:57,128 --> 00:06:00,726
+So next, we close that gap, and repeat
+the test at other layers.
+
+122
+00:06:01,096 --> 00:06:06,093
+The short version: squeeze attention into
+fewer directions, at just one layer, and
+
+123
+00:06:06,143 --> 00:06:07,571
+the model reasons worse.
+
+124
+00:06:07,621 --> 00:06:10,710
+The shape matters, not just
+the size of the change.
